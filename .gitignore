@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+wandb/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+results/raw/
+

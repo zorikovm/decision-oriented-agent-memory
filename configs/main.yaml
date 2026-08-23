@@ -1,0 +1,24 @@
+experiment:
+  name: main
+  seeds: [0, 1, 2, 3, 4]
+  device: auto
+
+environment:
+  regimes: [aligned, misaligned]
+  train_episodes: null  # TODO: freeze before the main run
+  test_episodes: null   # TODO: freeze before the main run
+  sequence_length: null
+
+agent:
+  backbone: null        # TODO: freeze after smoke tests
+  num_actions: null
+
+memory:
+  methods: [none, recency, semantic, decision, oracle]
+  capacity: null        # shared across methods
+  retrieval_k: null     # shared across methods
+
+evaluation:
+  bootstrap_samples: 10000
+  output_dir: results/raw/main
+
