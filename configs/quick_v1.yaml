@@ -1,0 +1,27 @@
+artifact_dir: artifacts/quick
+results_path: results/quick_v1/raw_results.csv
+analysis_dir: results/quick_v1
+
+training:
+  n_train_pairs: 1200
+  n_validation_pairs: 400
+  epochs: 3
+  batch_size: 128
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  seed: 17
+  threads: 8
+  train_feedback_noise: 0.0
+
+evaluation:
+  alignments: [0.0, 1.0]
+  memory_budgets: [2, 4]
+  feedback_noise: [0.0, 0.2]
+  seeds: [0, 1]
+  n_steps: 70
+  warmup_steps: 15
+  action_temperature: 0.12
+  reliability_alpha: 0.15
+  reliability_temperature: 0.15
+  reliability_candidate_multiplier: 4
+  split: test

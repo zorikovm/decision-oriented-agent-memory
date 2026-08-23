@@ -1,0 +1,17 @@
+artifact_dir: artifacts/main
+results_path: results/ablations/mask_topic.csv
+analysis_dir: results/ablations/mask_topic
+
+evaluation:
+  alignments: [0.0, 1.0]
+  memory_budgets: [4]
+  feedback_noise: [0.0]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  n_steps: 120
+  warmup_steps: 20
+  action_temperature: 0.05
+  reliability_alpha: 0.05
+  reliability_temperature: 0.05
+  reliability_candidate_multiplier: 4
+  split: test
+  text_ablation: topic

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python -m lifelong_memory.run --config configs/main.yaml
-# TODO: add deterministic aggregation and figure-generation commands.
-
+python -m pytest
+MPLCONFIGDIR="${MPLCONFIGDIR:-.mplconfig}" \
+  python -m decision_memory.cli run-all --config configs/full.yaml

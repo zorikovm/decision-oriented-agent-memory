@@ -1,0 +1,37 @@
+artifact_dir: artifacts/main
+results_path: results/main/raw_results.csv
+analysis_dir: results/main
+
+training:
+  n_train_pairs: 8000
+  n_validation_pairs: 2000
+  epochs: 8
+  batch_size: 256
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  seed: 17
+  threads: 8
+  train_feedback_noise: 0.0
+
+tuning:
+  action_temperatures: [0.05, 0.1, 0.2, 0.4]
+  reliability_alphas: [0.0, 0.02, 0.05, 0.1, 0.2]
+  reliability_temperatures: [0.05, 0.15, 0.3]
+  candidate_multipliers: [2, 4]
+  seeds: [0, 1, 2, 3, 4, 5]
+  n_steps: 100
+  warmup_steps: 20
+  memory_budget: 4
+
+evaluation:
+  alignments: [0.0, 0.25, 0.5, 0.75, 1.0]
+  memory_budgets: [1, 2, 4, 8]
+  feedback_noise: [0.0, 0.1, 0.2, 0.4]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  n_steps: 120
+  warmup_steps: 20
+  action_temperature: 0.12
+  reliability_alpha: 0.5
+  reliability_temperature: 0.15
+  reliability_candidate_multiplier: 4
+  split: test

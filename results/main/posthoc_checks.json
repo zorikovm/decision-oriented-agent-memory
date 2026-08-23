@@ -1,0 +1,9 @@
+{
+  "coverage_accuracy_gap_spearman": 0.9578947368421052,
+  "decision_minus_tfidf_alignment_0_k4": {
+    "mean": 0.24800000000000005,
+    "ci95_low": 0.2250000000000001,
+    "ci95_high": 0.27199999999999996,
+    "n": 10
+  }
+}

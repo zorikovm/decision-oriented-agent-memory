@@ -1,51 +1,59 @@
-# Decision-Oriented Memory for Lifelong Agents
+# Память агента, ориентированная на решения
 
-Controlled experiments on whether agent memory should preserve experiences that change future decisions rather than experiences that are merely recent or semantically similar.
+Небольшое исследование того, какой прошлый опыт стоит давать агенту: похожий по смыслу или полезный для выбора действия.
 
-## Research question
+В каждом эпизоде связь скрытого правила с действием задается заново. Поэтому ответ нельзя выучить заранее: агенту приходится находить подходящий прошлый случай и использовать полученную тогда поправку.
 
-Can decision-oriented memory outperform recency- and similarity-based memory under the same memory and retrieval budgets?
+## Результат
 
-The project studies two controlled regimes:
+При ограничении в четыре воспоминания метод, ориентированный на решения, заметно лучше семантического поиска, когда похожесть текстов плохо предсказывает нужное действие:
 
-1. **Aligned:** semantic similarity is predictive of decision utility.
-2. **Misaligned:** surface similarity and decision utility are deliberately decoupled.
+| Связь темы с решением | Семантический | По решению | Разность |
+|---:|---:|---:|---:|
+| 0.00 | 0.554 | 0.921 | +0.367 |
+| 0.50 | 0.647 | 0.911 | +0.264 |
+| 1.00 | 0.979 | 0.956 | -0.023 |
 
-## Hypotheses
+Преимущество уменьшается по мере того, как тема текста начинает надежно определять действие, и исчезает при полном совпадении.
 
-- **H1 — central:** decision-oriented memory should help most in the misaligned regime.
-- **H2 — boundary condition:** its advantage should shrink or disappear in the aligned regime, where semantic retrieval is already a good proxy for utility.
-- **H3 — own hypothesis (placeholder):** define the final additional hypothesis in [`docs/hypotheses.md`](docs/hypotheses.md) before running confirmatory experiments.
+Дополнительная гипотеза касалась ошибочной обратной связи. Фильтрация противоречивых воспоминаний помогла только при сильном шуме: при 40% ошибок результат вырос на 7 п.п. На чистых данных фильтр, наоборот, ухудшил результат на 2.5 п.п.
 
-## Repository layout
+![Точность при разной связи темы с решением](results/main/accuracy_vs_alignment.png)
 
-```text
-configs/              experiment configurations
-docs/                 hypotheses, protocol, and chronological research log
-reports/              final report and generated figures
-results/              metrics and aggregated tables (not large raw artifacts)
-scripts/              reproducible entry points
-src/lifelong_memory/  environment, agent, memory methods, evaluation
-tests/                 unit and invariant tests
-```
+Подробности: [исследовательский отчет](REPORT.md).
 
-## Quick start
+## Что реализовано
+
+- последовательная текстовая среда с управляемой связью темы и решения;
+- два одинаковых трансформера: один обучен искать общую тему, другой — общий тип решения;
+- сравнение со случайным выбором, недавними случаями, семантическим поиском и TF-IDF;
+- опыты с разным размером памяти и шумом обратной связи;
+- проверки утечки ответа, роли текстовых признаков и механизма результата;
+- сохраненные веса, полные таблицы и графики.
+
+## Запуск
+
+Проверено на Python 3.12 и CPU. Основной запуск занимает около семи минут.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -r requirements-cpu.txt
+pip install -e .
 pytest
-python -m lifelong_memory.run --config configs/smoke.yaml
+MPLCONFIGDIR=.mplconfig python -m decision_memory.cli run-all --config configs/full.yaml
 ```
 
-The final reproducibility command will be:
+То же одной командой после установки зависимостей:
 
 ```bash
 bash scripts/reproduce.sh
 ```
 
-## Citation
+Дополнительные проверки:
 
-The project is inspired by *Remember the Decision, Not the Description: A Rate-Distortion Framework for Agent Memory*. Full bibliographic metadata will be added to the final report.
+```bash
+MPLCONFIGDIR=.mplconfig python scripts/run_ablations.py
+```
 
+Основные результаты находятся в `results/main`, веса моделей — в `artifacts/main`, исходный код — в `src/decision_memory`.
